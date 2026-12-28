@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create and download a professional ATS-friendly resume.">
+    <title>Professional Resume Builder</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div>
+        <h1>Resume Builder</h1>
+        <p>Create your professional resume easily</p>
+    </div>
+    <button id="printBtn" type="button">Print / Save PDF</button>
+</header>
+
+<main class="container">
+
+    <section class="editor">
+        <h2>Resume Information</h2>
+
+        <details open>
+            <summary>Personal Details</summary>
+            <label>Full Name
+                <input id="name" placeholder="Enter your name">
+            </label>
+            <label>Professional Title
+                <input id="title" placeholder="Web Developer">
+            </label>
+            <label>Email
+                <input id="email" type="email" placeholder="Email">
+            </label>
+            <label>Phone
+                <input id="phone" placeholder="Phone number">
+            </label>
+            <label>Location
+                <input id="location" placeholder="City, State">
+            </label>
+            <label>LinkedIn
+                <input id="linkedin" placeholder="LinkedIn URL">
+            </label>
+            <label>GitHub
+                <input id="github" placeholder="GitHub URL">
+            </label>
+        </details>
+
+        <details open>
+            <summary>Professional Summary</summary>
+            <textarea id="summary" rows="5"
+                placeholder="Write your professional summary"></textarea>
+        </details>
+
+        <details open>
+            <summary>Education</summary>
+            <div id="educationList"></div>
+            <button type="button" class="secondary" id="addEducation">
+                + Add Education
+            </button>
+        </details>
+
+        <details open>
+            <summary>Experience</summary>
+            <div id="experienceList"></div>
+            <button type="button" class="secondary" id="addExperience">
+                + Add Experience
+            </button>
+        </details>
+
+        <details>
+            <summary>Projects</summary>
+            <div id="projectsList"></div>
+            <button type="button" class="secondary" id="addProject">
+                + Add Project
+            </button>
+        </details>
+
+        <details>
+            <summary>Skills</summary>
+            <textarea id="skills" rows="4"
+                placeholder="HTML, CSS, JavaScript, Python"></textarea>
+        </details>
+
+        <details>
+            <summary>Certifications</summary>
+            <textarea id="certifications" rows="3"></textarea>
+        </details>
+
+        <details>
+            <summary>Achievements</summary>
+            <textarea id="achievements" rows="3"></textarea>
+        </details>
+
+        <details>
+            <summary>Languages</summary>
+            <textarea id="languages" rows="2"></textarea>
+        </details>
+
+        <details>
+            <summary>Design Settings</summary>
+            <label>Resume Template
+                <select id="template">
+                    <option value="modern">Modern</option>
+                    <option value="classic">Classic</option>
+                    <option value="compact">Compact</option>
+                    <option value="two-column">Two Column</option>
+                </select>
+            </label>
+
+            <label>Accent Colour
+                <input type="color" id="accent" value="#4f46e5">
+            </label>
+
+            <label>Font Size
+                <select id="fontSize">
+                    <option value="10">10 pt</option>
+                    <option value="11" selected>11 pt</option>
+                    <option value="12">12 pt</option>
+                </select>
+            </label>
+        </details>
+
+        <div class="actions">
+            <button type="button" id="sampleBtn" class="secondary">Load Sample</button>
+            <button type="button" id="exportBtn" class="secondary">Export JSON</button>
+
+            <label class="file-label">
+                Import JSON
+                <input type="file" id="importFile" accept=".json,application/json">
+            </label>
+
+            <button type="button" id="resetBtn" class="danger">Reset</button>
+        </div>
+    </section>
+
+    <section class="preview-area">
+        <div class="preview-heading">
+            <h2>Live Resume Preview</h2>
+            <div>
+                <button type="button" id="zoomOut">-</button>
+                <span id="zoomValue">100%</span>
+                <button type="button" id="zoomIn">+</button>
+            </div>
+        </div>
+
+        <div class="paper-container">
+            <article id="preview" class="resume-paper"></article>
+        </div>
+
+        <section class="ats-panel">
+            <h2>ATS Resume Checker</h2>
+            <h3 id="atsScore">Score: 100</h3>
+            <ul id="atsIssues"></ul>
+        </section>
+
+        <section class="text-version">
+            <h3>Accessible Text Preview</h3>
+            <div id="plainText"></div>
+        </section>
+    </section>
+
+</main>
+
+<script src="./script.js" defer></script>
+</body>
+</html>
